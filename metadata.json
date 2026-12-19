@@ -1,0 +1,6 @@
+{
+  "name": "VitalSprings",
+  "description": "AI-powered digital healthcare repository for Nigeria with organised medical records, plain-English Gemini report explanations, and authorised emergency QR health access.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

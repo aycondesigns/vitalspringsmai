@@ -1,0 +1,334 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-forest-950: #062118;
+  --color-forest-900: #083B2B;
+  --color-forest-800: #075941;
+  --color-forest-700: #087F5B;
+  --color-spring-600: #087F5B;
+  --color-spring-500: #40BFA0;
+  --color-spring-200: #BFE8D4;
+  --color-spring-100: #DDF4E8;
+  --color-spring-50: #EEF8F2;
+  --color-canvas: #F8FAF7;
+  --color-surface: #FFFFFF;
+  --color-ink: #202B27;
+  --color-ink-muted: #556660;
+  --color-line: #E0E7E3;
+  --color-line-subtle: #EDF2EE;
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --color-canvas: #0B1210;
+  --color-surface: #121E1A;
+  --color-ink: #ECF4F0;
+  --color-ink-muted: #9EB5AA;
+  --color-line: #22362F;
+  --color-line-subtle: #182722;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  overflow-x: hidden;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle calm attention ring for primary emergency CTA without flashing */
+@keyframes emergencyRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(185, 28, 28, 0);
+  }
+}
+
+.emergency-cta-ring {
+  animation: emergencyRing 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes softShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(221, 244, 232, 0.45) 0%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(221, 244, 232, 0.45) 100%
+  );
+  background-size: 200% 100%;
+  animation: softShimmer 1.6s ease-in-out infinite;
+}
+
+.dark .skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(24, 39, 34, 0.9) 0%,
+    rgba(39, 63, 54, 0.9) 50%,
+    rgba(24, 39, 34, 0.9) 100%
+  );
+  background-size: 200% 100%;
+}
+
+/* ================================================================
+   Cohesive Dark Botanical-Clinical Theme Overrides
+   Supports both new (#087F5B / #DDF4E8 / #F8FAF7 / #202B27) and
+   remaining legacy arbitrary hex classes across secondary modules.
+   ================================================================ */
+.dark body,
+.dark .bg-\[\#F8FAF7\],
+.dark .bg-\[\#F6F8F7\] {
+  background-color: #0B1210;
+  color: #ECF4F0;
+}
+
+.dark .bg-white,
+.dark .bg-white\/95,
+.dark .bg-white\/90 {
+  background-color: #121E1A;
+}
+
+.dark .bg-\[\#FAFCFB\],
+.dark .bg-\[\#F9FBFA\],
+.dark .bg-\[\#F4F7F5\],
+.dark .bg-\[\#F3F6F3\] {
+  background-color: #182722;
+}
+
+.dark .bg-\[\#E9EEEC\],
+.dark .bg-\[\#E5ECE8\] {
+  background-color: #1C2E27;
+}
+
+/* Hover backgrounds on white/subtle surfaces */
+.dark .hover\:bg-\[\#F9FBFA\]:hover,
+.dark .hover\:bg-\[\#F8FAF7\]:hover,
+.dark .hover\:bg-\[\#F6F8F7\]:hover,
+.dark .hover\:bg-\[\#EDF2EE\]:hover,
+.dark .hover\:bg-\[\#EDF1EE\]:hover {
+  background-color: #1C2E27;
+}
+
+.dark .hover\:bg-\[\#EEF8F2\]:hover,
+.dark .hover\:bg-\[\#DDF4E8\]:hover,
+.dark .hover\:bg-\[\#F1F8F4\]:hover,
+.dark .hover\:bg-\[\#E3F2EA\]:hover {
+  background-color: rgba(64, 191, 160, 0.18);
+}
+
+/* Borders & Dividers */
+.dark .border-\[\#E0E7E3\],
+.dark .border-\[\#DFE6E2\],
+.dark .border-\[\#EDF2EE\],
+.dark .border-\[\#EDF1EE\],
+.dark .border-\[\#E2EAE5\] {
+  border-color: #22362F;
+}
+
+.dark .border-\[\#CFD9D4\],
+.dark .border-\[\#CAD6D0\] {
+  border-color: #2D463D;
+}
+
+.dark .divide-\[\#EDF2EE\] > :not(:last-child),
+.dark .divide-\[\#EDF1EE\] > :not(:last-child) {
+  border-color: #1E3129;
+}
+
+/* Text Tokens */
+.dark .text-\[\#202B27\],
+.dark .text-\[\#111C17\] {
+  color: #ECF4F0;
+}
+
+.dark .text-\[\#556660\],
+.dark .text-\[\#52615A\],
+.dark .text-\[\#355245\],
+.dark .text-\[\#6A7C75\],
+.dark .text-\[\#87978F\] {
+  color: #9EB5AA;
+}
+
+/* Keep solid green buttons crisp white while shifting ink links to readable mint-teal */
+.dark .text-\[\#087F5B\]:not(.bg-white):not(.bg-\[\#087F5B\]),
+.dark .text-\[\#113C2B\]:not(.bg-white):not(.bg-\[\#113C2B\]) {
+  color: #6CE0BC;
+}
+
+.dark .bg-white.text-\[\#087F5B\],
+.dark .bg-white.text-\[\#113C2B\] {
+  background-color: #ECF4F0;
+  color: #083B2B;
+}
+
+.dark .hover\:bg-\[\#DDF4E8\].text-\[\#087F5B\]:hover,
+.dark .hover\:bg-\[\#F1F8F4\].text-\[\#113C2B\]:hover {
+  background-color: #DDF4E8;
+  color: #083B2B;
+}
+
+/* Tinted Mint Callouts */
+.dark .bg-\[\#EEF8F2\],
+.dark .bg-\[\#DDF4E8\],
+.dark .bg-\[\#F1F8F4\],
+.dark .bg-\[\#E3F2EA\] {
+  background-color: rgba(64, 191, 160, 0.14);
+}
+
+.dark .border-\[\#BFE8D4\],
+.dark .border-\[\#CBE4D5\] {
+  border-color: rgba(108, 224, 188, 0.28);
+}
+
+/* Warm Warning Callouts */
+.dark .bg-\[\#FDF6E9\] {
+  background-color: rgba(217, 119, 6, 0.14);
+}
+
+.dark .border-\[\#EED6A4\],
+.dark .border-\[\#D9B675\] {
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.dark .text-\[\#784A07\],
+.dark .text-\[\#5C3704\] {
+  color: #FCD38D;
+}
+
+.dark .text-\[\#B45309\] {
+  color: #FBBF24;
+}
+
+/* Critical Danger / Allergy Callouts */
+.dark .bg-\[\#FDF2F2\] {
+  background-color: rgba(220, 38, 38, 0.15);
+}
+
+.dark .border-\[\#F2C9C9\] {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.dark .text-\[\#8F2424\],
+.dark .text-\[\#991B1B\] {
+  color: #FCA5A5;
+}
+
+/* Form Controls */
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.dark select,
+.dark textarea {
+  background-color: #0F1A16;
+  color: #ECF4F0;
+  border-color: #2D463D;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #6E877C;
+}
+
+.dark select option {
+  background-color: #121E1A;
+  color: #ECF4F0;
+}
+
+/* Keep Sidebar & Deep Forest Banners rich */
+.dark aside {
+  background-color: #082018;
+  border-color: #16362A;
+}
+
+/* Keep QR Card crisp white for reliable optical scanning */
+.dark .printable-qr-card,
+.dark .qr-keep-white {
+  background-color: #FFFFFF !important;
+  color: #202B27 !important;
+}
+
+.dark .printable-qr-card * {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-qr-card,
+  .printable-qr-card * {
+    visibility: visible;
+  }
+  .printable-qr-card {
+    position: fixed;
+    left: 50%;
+    top: 2rem;
+    transform: translateX(-50%);
+    width: 360px !important;
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c2d0c9;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #98afa4;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #284238;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #36574A;
+}
