@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { onAuthStateChanged, User } from 'firebase/auth';
+import { Analytics } from '@vercel/analytics/react';
 import { Upload, ScanLine, ShieldCheck, Stethoscope, User as UserIcon, ArrowLeft, Globe, QrCode, Loader2 } from 'lucide-react';
 import {
   AccessLog,
@@ -1645,6 +1646,7 @@ export default function App() {
       )}
 
       <ToastStack notices={notices} onDismiss={dismissNotice} />
+      <Analytics />
     </MotionConfig>
   );
 }
